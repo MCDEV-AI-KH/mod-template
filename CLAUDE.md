@@ -30,6 +30,12 @@ Gradle は `JAVA_HOME` の Java で動くので、`JAVA_HOME` が Java 25 を指
 - 新しいMODを作ったら、まず `gradle.properties` の `mod_id` / `mod_name` / `mod_group_id` と、`src/main/java/com/example/examplemod/` のパッケージ名・`@Mod` の値をそのMOD用に変える。
 - PRを出す前に `./gradlew build` が通ることを確認する（Actions の Build でも同じことをする）。
 
+## 作業の始め方
+
+- 開発作業は、着手前に DevDocuments（`MCDEV-AI-KH/DevDocuments`）を clone した場所で `git pull --rebase` し、`rules/claude-workflow.md` と `rules/branch-commit-pr.md` を読む。
+- clone 直後に一度だけ `git config core.hooksPath .githooks` を実行する。`main` へのローカルコミットを止める pre-commit が有効になる。
+- `.claude/settings.json` の hook は、`main` 上での `git commit` / `git push` / `git merge` を止める。止められたら、ブランチを切ってやり直す。
+
 ## ブランチ
 
 - `main` に直接pushしない。必ずブランチを切ってPRを出す。
