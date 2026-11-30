@@ -2,6 +2,34 @@
 
 このリポジトリでClaude Codeが作業するときのルール。
 
+## 開発環境（指定バージョン）
+
+| 項目 | バージョン |
+|---|---|
+| Minecraft | 26.1.2 |
+| NeoForge | 26.1.2.130 |
+| Java | 25（`build.gradle` の toolchain で指定） |
+| Gradle | Wrapper 9.2.1（`gradlew` を使う。グローバルの gradle は使わない） |
+| ModDevGradle | 2.0.149 |
+
+- バージョンを上げるときは、MOD本体の変更と混ぜずに単独のPRにする。`gradle.properties` には完全なバージョンを書く（範囲指定しない）。
+- 26.1 から Minecraft は難読化されていない。Mojang の本来のクラス名・メソッド名で読める（Parchment は不要）。
+- 1.21.x 向けの情報（ブログ・古いMODのコード）は API が変わっていることが多い。そのまま使わず、26.1.2 のクラスを確認してから書く。
+
+## ビルドと起動
+
+Gradle は `JAVA_HOME` の Java で動くので、`JAVA_HOME` が Java 25 を指していること。
+
+```
+./gradlew build        # ビルド。成果物は build/libs/<mod_id>-<version>.jar
+./gradlew runClient    # 開発用クライアントを起動
+./gradlew runServer    # 開発用サーバーを起動
+./gradlew runData      # データ生成（src/generated/resources に出力）
+```
+
+- 新しいMODを作ったら、まず `gradle.properties` の `mod_id` / `mod_name` / `mod_group_id` と、`src/main/java/com/example/examplemod/` のパッケージ名・`@Mod` の値をそのMOD用に変える。
+- PRを出す前に `./gradlew build` が通ることを確認する（Actions の Build でも同じことをする）。
+
 ## ブランチ
 
 - `main` に直接pushしない。必ずブランチを切ってPRを出す。
