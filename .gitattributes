@@ -7,3 +7,8 @@ src/generated/**/*.json text eol=lf
 # gradlew は Linux（GitHub Actions）で実行するので LF 固定
 gradlew text eol=lf
 *.bat text eol=crlf
+
+# フックのスクリプトは bash / sh で動かすので LF 固定（CRLF だと動かない）
+*.sh text eol=lf
+.claude/hooks/* text eol=lf
+.githooks/* text eol=lf
