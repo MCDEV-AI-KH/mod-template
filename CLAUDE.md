@@ -57,7 +57,7 @@ Gradle は `JAVA_HOME` の Java で動くので、`JAVA_HOME` が Java 25 を指
 
 ## マージ
 
-- **Claude Code はマージしない。マージはゆうが行う**（Claude Code が作った PR でも同じ）。PR の URL をゆうに伝えて、マージを依頼する。`gh pr merge` は実行しない。
+- **Claude Code はマージしない。マージは人（エンジニアなら誰でもよい）が行う**（Claude Code が作った PR でも同じ）。PR の URL を伝えて、マージを依頼する。`gh pr merge` は実行しない。
 - マージ方法は **merge commit**（Create a merge commit）。squash・rebase は使わない。ブランチの細かいコミットと分岐を main の履歴に残すため。
 - マージを依頼してよい条件: main との競合がない / CI（Actions の Build）が成功 / Draft ではない / PR の「動作確認」が埋まっている（未確認は「未確認」と書く）。
 
