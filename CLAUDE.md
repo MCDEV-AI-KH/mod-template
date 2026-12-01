@@ -70,6 +70,12 @@ Gradle は `JAVA_HOME` の Java で動くので、`JAVA_HOME` が Java 25 を指
 - **レビューしてほしい点**: 迷ったところ、自信がないところ。
 - 1つのPRに無関係な変更を混ぜない。大きくなりそうなら分割する。
 
+## マージ
+
+- **Claude Code はマージしない。マージは人（エンジニアなら誰でもよい）が行う**（Claude Code が作った PR でも同じ）。PR の URL を伝えて、マージを依頼する。`gh pr merge` は実行しない。
+- マージ方法は **merge commit**（Create a merge commit）。squash・rebase は使わない。ブランチの細かいコミットと分岐を main の履歴に残すため。
+- マージを依頼してよい条件: main との競合がない / CI（Actions の Build）が成功 / Draft ではない / PR の「動作確認」が埋まっている（未確認は「未確認」と書く）。
+
 ## Issueの書き方
 
 `gh issue create` で作成し、`.github/ISSUE_TEMPLATE/` のテンプレートに沿って書く。
