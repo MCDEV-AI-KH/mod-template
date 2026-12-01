@@ -30,6 +30,16 @@ Gradle は `JAVA_HOME` の Java で動くので、`JAVA_HOME` が Java 25 を指
 - 新しいMODを作ったら、まず `gradle.properties` の `mod_id` / `mod_name` / `mod_group_id` と、`src/main/java/com/example/examplemod/` のパッケージ名・`@Mod` の値をそのMOD用に変える。
 - PRを出す前に `./gradlew build` が通ることを確認する（Actions の Build でも同じことをする）。
 
+## 絶対ルール（例外なし）
+
+このリポジトリ（MOD本体を含む）で作業するときは、必ず次の3手順を守る。
+
+1. **ブランチを切る**。`main` に直接コミット・push しない。
+2. **細かくコミットする**。1コミット1目的。
+3. **PR を作る**。マージの扱いは DevDocuments の `rules/claude-workflow.md` の条件に従う。
+
+詳しくは DevDocuments の `rules/branch-commit-pr.md`（https://github.com/MCDEV-AI-KH/DevDocuments、非公開）。
+
 ## 作業の始め方
 
 - 開発作業は、着手前に DevDocuments（`MCDEV-AI-KH/DevDocuments`）を clone した場所で `git pull --rebase` し、`rules/claude-workflow.md` と `rules/branch-commit-pr.md` を読む。
@@ -38,7 +48,6 @@ Gradle は `JAVA_HOME` の Java で動くので、`JAVA_HOME` が Java 25 を指
 
 ## ブランチ
 
-- `main` に直接pushしない。必ずブランチを切ってPRを出す。
 - ブランチ名: `<種類>/<短い説明>`（例: `feat/custom-ore`, `fix/crash-on-load`）
   - 種類: `feat`（機能追加）/ `fix`（バグ修正）/ `refactor` / `docs` / `chore`
 
