@@ -40,6 +40,12 @@ Gradle は `JAVA_HOME` の Java で動くので、`JAVA_HOME` が Java 25 を指
 
 詳しくは DevDocuments の `rules/branch-commit-pr.md`（https://github.com/MCDEV-AI-KH/DevDocuments、非公開）。
 
+## 作業の始め方
+
+- 開発作業は、着手前に DevDocuments（`MCDEV-AI-KH/DevDocuments`）を clone した場所で `git pull --rebase` し、`rules/claude-workflow.md` と `rules/branch-commit-pr.md` を読む。
+- clone 直後に一度だけ `git config core.hooksPath .githooks` を実行する。`main` へのローカルコミットを止める pre-commit が有効になる。
+- `.claude/settings.json` の hook は、`main` 上での `git commit` / `git push` / `git merge` を止める。止められたら、ブランチを切ってやり直す。
+
 ## ブランチ
 
 - ブランチ名: `<種類>/<短い説明>`（例: `feat/custom-ore`, `fix/crash-on-load`）
